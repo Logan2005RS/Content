@@ -29,7 +29,7 @@ param=strengthbonus,10
 param=attackrate,7
 param=slashattack_anim,human_dhsword_slash
 param=crushattack_anim,human_dhsword_chop
-param=defend_anim,human_sword_def
+param=defend_anim,human_dhsword_block
 param=slash_sound,2H_slash
 param=crush_sound,2H_crush
 // osrs 2h sword defend human_dhsword_block
@@ -65,7 +65,7 @@ param=strengthbonus,14
 param=attackrate,7
 param=slashattack_anim,human_dhsword_slash
 param=crushattack_anim,human_dhsword_chop
-param=defend_anim,human_sword_def
+param=defend_anim,human_dhsword_block
 param=slash_sound,2H_slash
 param=crush_sound,2H_crush
 // osrs 2h sword defend human_dhsword_block
@@ -99,7 +99,7 @@ param=strengthbonus,22
 param=attackrate,7
 param=slashattack_anim,human_dhsword_slash
 param=crushattack_anim,human_dhsword_chop
-param=defend_anim,human_sword_def
+param=defend_anim,human_dhsword_block
 param=slash_sound,2H_slash
 param=crush_sound,2H_crush
 // osrs 2h sword defend human_dhsword_block
@@ -135,7 +135,7 @@ param=strengthbonus,26
 param=attackrate,7
 param=slashattack_anim,human_dhsword_slash
 param=crushattack_anim,human_dhsword_chop
-param=defend_anim,human_sword_def
+param=defend_anim,human_dhsword_block
 param=slash_sound,2H_slash
 param=crush_sound,2H_crush
 // osrs 2h sword defend human_dhsword_block
@@ -171,7 +171,7 @@ param=strengthbonus,31
 param=attackrate,7
 param=slashattack_anim,human_dhsword_slash
 param=crushattack_anim,human_dhsword_chop
-param=defend_anim,human_sword_def
+param=defend_anim,human_dhsword_block
 param=slash_sound,2H_slash
 param=crush_sound,2H_crush
 // osrs 2h sword defend human_dhsword_block
@@ -207,7 +207,7 @@ param=strengthbonus,44
 param=attackrate,7
 param=slashattack_anim,human_dhsword_slash
 param=crushattack_anim,human_dhsword_chop
-param=defend_anim,human_sword_def
+param=defend_anim,human_dhsword_block
 param=slash_sound,2H_slash
 param=crush_sound,2H_crush
 // osrs 2h sword defend human_dhsword_block
@@ -243,7 +243,7 @@ param=strengthbonus,70
 param=attackrate,7
 param=slashattack_anim,human_dhsword_slash
 param=crushattack_anim,human_dhsword_chop
-param=defend_anim,human_sword_def
+param=defend_anim,human_dhsword_block
 param=slash_sound,2H_slash
 param=crush_sound,2H_crush
 // osrs 2h sword defend human_dhsword_block
