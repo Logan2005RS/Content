@@ -25,6 +25,7 @@ if (oc_category(last_useitem) = talismans) {
     ~displaymessage(^dm_default);
 }
 
+[oploc1,_rc_ruins] @teleport_to_ruins_tiara;
 
 [label,teleport_to_ruins]
 def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
@@ -46,6 +47,23 @@ mes("You feel a powerful force take hold of you...");
 p_delay(1);
 p_telejump(map_findsquare(db_getfield($data, runecraft_table:enter_coord, random(db_getfieldcount($data, runecraft_table:enter_coord)))));
 
+[label,teleport_to_ruins_tiara]
+def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
+if ($data = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (db_getfield($data, runecraft_table:members, 0) = ^true) {
+    if (map_members = ^false) {
+        mes(^mes_members_do_that); // guess
+        return;
+    }
+}
+sound_synth(teleport_all, 1, 0);
+// https://www.youtube.com/watch?v=KIuXgWDMYbk
+mes("You feel a powerful force take hold of you...");
+p_delay(0);
+p_telejump(map_findsquare(db_getfield($data, runecraft_table:enter_coord, random(db_getfieldcount($data, runecraft_table:enter_coord)))));
 
 [label,runecraft_runes]
 def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
