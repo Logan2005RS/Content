@@ -35,6 +35,28 @@ p_opplayert(db_getfield($spell_data, magic_spell_table:spellcom, 0));
 [applayert,magic:stun] ~pvp_default_spell(^stun);
 [applayert,magic:crumble_undead] ~pvp_default_spell(^crumble_undead);
 
+// These checks run on target clicks; selecting the spell alone stays silent.
+[opplayert,magic:com_448]
+if (~check_members_world = false) return;
+[applayert,magic:com_448]
+if (~check_members_world = false) return;
+[opplayert,magic:com_459]
+if (~check_members_world = false) return;
+[applayert,magic:com_459]
+if (~check_members_world = false) return;
+[opplayert,magic:com_469]
+if (~check_members_world = false) return;
+[applayert,magic:com_469]
+if (~check_members_world = false) return;
+[opplayert,magic:com_479]
+if (~check_members_world = false) return;
+[applayert,magic:com_479]
+if (~check_members_world = false) return;
+[opplayert,magic:com_489]
+if (~check_members_world = false) return;
+[applayert,magic:com_489]
+if (~check_members_world = false) return;
+
 [proc,pvp_default_spell](int $spell)
 def_dbrow $spell_data = ~get_spell_data($spell);
 if (~pvp_combat_spell_checks($spell_data) = false) {
