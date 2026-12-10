@@ -60,6 +60,9 @@ if (~in_tutorial_island($coord) = true) {
 if (~inzone_coord_pair_table(games_room_zones, $coord) = true) { // https://runescape.salmoneus.net/forums/topic/244971-no-random-events/ Not sure about '04 - 07' but in '08 they weren't allowed. Were updated to be allowed in 2009.
     return(false);
 }
+if (~inzone_coord_pair_table(random_event_freaky_forester_zones, $coord) = true) {
+    return(false);
+}
 return(true);
 
 [proc,macro_event_allowed]()(boolean)
@@ -81,6 +84,10 @@ return(true);
 
 // called when the player logs in
 [queue,macro_event_login]
+if (~inzone_coord_pair_table(random_event_freaky_forester_zones, coord) = true) {
+    %macro_event = ^macro_freaky_forester;
+    return;
+}
 def_int $macro_event = %macro_event;
 %macro_event = 0;
 if (nc_param(~macro_event_npc($macro_event), follow_player_on_logout) = ^true) {
@@ -231,6 +238,23 @@ if_settabactive(^tab_friends);
 %macro_event = ^no_macro_event;
 %macro_event_target_coord = null;
 %macro_event_uid = null;
+
+[proc,macro_event_kidnap](coord $coord)
+%macro_event_target_coord = coord;
+if_close;
+p_stopaction;
+sound_synth(teleport_all, 1, 0);
+anim(human_castteleport, 0);
+spotanim_pl(teleport_casting, 92, 0);
+p_delay(2);
+p_telejump($coord);
+anim(null, 0);
+
+[proc,macro_event_kidnap_allowed]()(boolean)
+if (~wilderness_level(coord) > 20) {
+    return(false);
+}
+return(true);
 
 [proc,macro_return_teleport]
 if(%macro_event_target_coord = null | map_blocked(%macro_event_target_coord) = true) {
