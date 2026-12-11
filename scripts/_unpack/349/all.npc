@@ -16841,6 +16841,7 @@ head2=chat_male_jaw_goaty
 head3=obj_6182_manhead
 recol1s=14724
 recol1d=30653
+wanderrange=0
 
 [macro_pheasant_onetail]
 name=Pheasant

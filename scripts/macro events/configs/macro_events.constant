@@ -17,14 +17,8 @@
 ^macro_freaky_forester = 9
 
 ^forester_none = 0
-^forester_killed = 1
-^forester_complete = 2
-^forester_wrong = 3
-
-^forester_task_startbit = 20
-^forester_task_endbit = 22
-^forester_state_startbit = 23
-^forester_state_endbit = 24
+^forester_complete = 1
+^forester_wrong = 2
 
 ^no_macro_event = 0
 
