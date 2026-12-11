@@ -583,10 +583,10 @@
 582=giantdwarf_red_axe_gone
 583=giantdwarf_brothers_toldsuccess
 584=giantdwarf_vermundi_givenbook
-585=varbit_585
-586=varbit_586
-587=varbit_587
-588=varbit_588
+585=giantdwarf_boots
+586=giantdwarf_torso
+587=giantdwarf_axe
+588=giantdwarf_thurgo
 589=marketthief_keldabread
 590=marketthief_keldagem
 591=marketthief_keldacraft
@@ -1008,8 +1008,8 @@
 1007=bankpin_guess
 1008=bankpin_unlocked
 1009=bankpin_counter
-1010=varbit_1010
-1011=varbit_1011
+1010=bankpin_mode
+1011=bankpin_anticracker
 1012=bankpin_true
 1013=bankpin_next
 1014=bankpin_status
