@@ -68,21 +68,21 @@ if (npc_type = ungadulu_good) {
 if (~check_members_world = false) return;
 [apnpct,magic:com_448]
 if (~check_members_world = false) return;
-[opnpct,magic:com_479]
+[opnpct,magic:teleport_block]
 if (~check_members_world = false) return;
-[apnpct,magic:com_479]
+[apnpct,magic:teleport_block]
 if (~check_members_world = false) return;
-[opnpct,magic:com_459]
+[opnpct,magic:teleother_lumbridge]
 if (~check_members_world = false) return;
-[apnpct,magic:com_459]
+[apnpct,magic:teleother_lumbridge]
 if (~check_members_world = false) return;
-[opnpct,magic:com_469]
+[opnpct,magic:teleother_falador]
 if (~check_members_world = false) return;
-[apnpct,magic:com_469]
+[apnpct,magic:teleother_falador]
 if (~check_members_world = false) return;
-[opnpct,magic:com_489]
+[opnpct,magic:teleother_camelot]
 if (~check_members_world = false) return;
-[apnpct,magic:com_489]
+[apnpct,magic:teleother_camelot]
 if (~check_members_world = false) return;
 
 [proc,pvm_default_spell](int $spell)

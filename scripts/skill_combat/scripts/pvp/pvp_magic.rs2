@@ -52,21 +52,7 @@ if (p_finduid(uid) = true) {
 if (~check_members_world = false) return;
 [applayert,magic:com_448]
 if (~check_members_world = false) return;
-[opplayert,magic:com_459]
-if (~check_members_world = false) return;
-[applayert,magic:com_459]
-if (~check_members_world = false) return;
-[opplayert,magic:com_469]
-if (~check_members_world = false) return;
-[applayert,magic:com_469]
-if (~check_members_world = false) return;
-[opplayert,magic:com_479]
-if (~check_members_world = false) return;
-[applayert,magic:com_479]
-if (~check_members_world = false) return;
-[opplayert,magic:com_489]
-if (~check_members_world = false) return;
-[applayert,magic:com_489]
+[opplayert,magic:teleport_block]
 if (~check_members_world = false) return;
 
 [proc,pvp_default_spell](int $spell)
