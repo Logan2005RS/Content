@@ -127,15 +127,21 @@ if (inv_total(inv, raw_macro_pheasant_good) > 0 | inv_total(inv, raw_macro_pheas
 }
 @pickup_obj;
 
+[ai_queue2,_macro_pheasant]
+~npc_default_damage(npc_stat(hitpoints));
+
 [ai_queue3,_macro_pheasant]
 gosub(npc_death);
-if (npc_findhero = ^true) {
-    if (%macro_event = ^macro_freaky_forester) {
-        if (npc_type = enum(int, npc, macro_pheasants, %macro_transmit)) {
-            obj_add(npc_coord, raw_macro_pheasant_good, 1, ^lootdrop_duration);
-        } else {
-            obj_add(npc_coord, raw_macro_pheasant_bad, 1, ^lootdrop_duration);
-        }
+if (npc_findhero = ^false) {
+    if (finduid(%npc_aggressive_player) = false) {
+        return;
+    }
+}
+if (%macro_event = ^macro_freaky_forester) {
+    if (npc_type = enum(int, npc, macro_pheasants, %macro_transmit)) {
+        obj_add(npc_coord, raw_macro_pheasant_good, 1, ^lootdrop_duration);
+    } else {
+        obj_add(npc_coord, raw_macro_pheasant_bad, 1, ^lootdrop_duration);
     }
 }
 
@@ -208,3 +214,21 @@ if ($need_top = true) {
 }
 inv_add(inv, $reward, 1);
 ~chatnpc_specific("Freaky Forester", macro_forester_m, "<p,neutral>You get a lederhosen <$item> as a reward for your help, many thanks!");
+
+[label,player_death_freaky_forester]
+~player_death;
+~music_jingle(death2);
+mes("Oh dear you are dead!");
+~combat_clearqueue;
+clearqueue(player_death);
+buildappearance(worn);
+~prayer_deactivate_all;
+anim(null, 0);
+p_stopaction;
+~stat_reset_all;
+healenergy(10000);
+~clear_pk_skull;
+~clear_poison;
+~update_all(null);
+~initalltabs;
+mes("The power of this special place protects your possessions.");
