@@ -50,7 +50,10 @@ if (%macro_transmit = ^forester_no_task) {
     %macro_transmit = ~random_range(^forester_task_twotail, ^forester_task_fourtail);
 }
 if (%macro_transmit = ^forester_wrong) {
-    ~macro_freaky_forester_chat("<p,neutral>You can leave the area now. Just step through the portal when you're ready.");
+    if (npc_find(coord, macro_forester_m, 15, 0) = true) {
+        npc_say("Ok, <displayname>, you can leave the area now.");
+    }
+    ~macro_freaky_forester_chat("<p,neutral>Ok, <displayname>, you can leave the area now.");
     return;
 }
 if (%macro_transmit = ^forester_complete) {
