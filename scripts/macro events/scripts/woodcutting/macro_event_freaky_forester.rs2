@@ -57,6 +57,9 @@ if (%macro_transmit = ^forester_wrong) {
     return;
 }
 if (%macro_transmit = ^forester_complete) {
+    if (npc_find(coord, macro_forester_m, 15, 0) = true) {
+        npc_say("Thanks, <displayname>, you may leave the area now.");
+    }
     ~macro_freaky_forester_chat("<p,neutral>Thanks, <displayname>, you may leave the area now.");
     return;
 }
