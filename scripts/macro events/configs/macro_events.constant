@@ -16,9 +16,12 @@
 
 ^macro_freaky_forester = 9
 
-^forester_none = 0
-^forester_complete = 1
-^forester_wrong = 2
+^forester_no_task = 0
+^forester_task_twotail = 2
+^forester_task_threetail = 3
+^forester_task_fourtail = 4
+^forester_complete = 5
+^forester_wrong = 6
 
 ^no_macro_event = 0
 

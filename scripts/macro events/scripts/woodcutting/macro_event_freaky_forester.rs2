@@ -18,8 +18,7 @@ npc_say("Ah, <displayname>, just the person I need!");
 %macro_event = ^macro_freaky_forester;
 p_delay(1);
 ~macro_event_disappear;
-%macro_forester_state = ^forester_none;
-%macro_forester_task = add(random(3), 2);
+%macro_transmit = ^forester_no_task;
 ~macro_event_kidnap(0_40_74_39_41);
 ~macro_freaky_forester_talk;
 
@@ -45,38 +44,39 @@ if ((last_useitem = raw_macro_pheasant_good | last_useitem = raw_macro_pheasant_
 ~displaymessage(^dm_default);
 
 [proc,macro_freaky_forester_talk]
-%macro_transmit = 1;
-if (%macro_forester_state = ^forester_wrong) {
+if (%macro_transmit = ^forester_no_task) {
+    inv_del(inv, raw_macro_pheasant_good, ^max_32bit_int);
+    inv_del(inv, raw_macro_pheasant_bad, ^max_32bit_int);
+    %macro_transmit = ~random_range(^forester_task_twotail, ^forester_task_fourtail);
+}
+if (%macro_transmit = ^forester_wrong) {
     ~macro_freaky_forester_chat("<p,neutral>You can leave the area now. Just step through the portal when you're ready.");
     return;
 }
-if (%macro_forester_state = ^forester_complete) {
+if (%macro_transmit = ^forester_complete) {
     ~macro_freaky_forester_chat("<p,neutral>Thanks, <displayname>, you may leave the area now.");
     return;
 }
 if (inv_total(inv, raw_macro_pheasant_bad) > 0) {
     inv_del(inv, raw_macro_pheasant_bad, 1);
-    %macro_forester_state = ^forester_wrong;
+    %macro_transmit = ^forester_wrong;
     ~macro_freaky_forester_chat("<p,neutral>No, that was not what I asked for. I'm afraid I cannot give you a reward this time.");
     return;
 }
 if (inv_total(inv, raw_macro_pheasant_good) > 0) {
     inv_del(inv, raw_macro_pheasant_good, 1);
-    %macro_forester_state = ^forester_complete;
+    %macro_transmit = ^forester_complete;
     if (npc_find(coord, macro_forester_m, 15, 0) = true) {
         npc_say("Thanks, <displayname>, you may leave the area now.");
     }
     ~macro_freaky_forester_chat("<p,neutral>Thanks, <displayname>, you may leave the area now.");
     return;
 }
-if (%macro_forester_task = 0) {
-    %macro_forester_task = add(random(3), 2);
-}
 def_string $tails = "one";
-switch_int (%macro_forester_task) {
-    case 2 : $tails = "two";
-    case 3 : $tails = "three";
-    case 4 : $tails = "four";
+switch_int (%macro_transmit) {
+    case ^forester_task_twotail : $tails = "two";
+    case ^forester_task_threetail : $tails = "three";
+    case ^forester_task_fourtail : $tails = "four";
 }
 ~macro_freaky_forester_chat("<p,neutral>Hey there <displayname>. Can you kill the <$tails> tailed pheasant please. Bring me the raw pheasant when you're done.");
 
@@ -88,10 +88,10 @@ if (npc_find(coord, macro_forester_m, 15, 0) = true) {
 ~chatnpc_specific("Freaky Forester", macro_forester_m, $string);
 
 [proc,macro_freaky_forester_pheasant_attackable]()(boolean)
-if (%macro_transmit = 0) {
+if (%macro_transmit = ^forester_no_task) {
     return(true);
 }
-if (%macro_forester_state = ^forester_complete | %macro_forester_state = ^forester_wrong) {
+if (%macro_transmit = ^forester_complete | %macro_transmit = ^forester_wrong) {
     mes("You don't need to attack any more pheasants, you're allowed to leave.");
     return(false);
 }
@@ -125,7 +125,7 @@ if (inv_total(inv, raw_macro_pheasant_good) > 0 | inv_total(inv, raw_macro_pheas
 gosub(npc_death);
 if (npc_findhero = ^true) {
     if (%macro_event = ^macro_freaky_forester) {
-        if (npc_type = enum(int, npc, macro_pheasants, %macro_forester_task)) {
+        if (npc_type = enum(int, npc, macro_pheasants, %macro_transmit)) {
             obj_add(npc_coord, raw_macro_pheasant_good, 1, ^lootdrop_duration);
         } else {
             obj_add(npc_coord, raw_macro_pheasant_bad, 1, ^lootdrop_duration);
@@ -134,12 +134,12 @@ if (npc_findhero = ^true) {
 }
 
 [oploc1,forester_forcewall]
-if (%macro_forester_state = ^forester_wrong) {
+if (%macro_transmit = ^forester_wrong) {
     ~macro_freaky_forester_cleanup;
     queue(macro_freaky_forester_fail_teleport, 0, 0);
     return;
 }
-if (%macro_forester_state ! ^forester_complete) {
+if (%macro_transmit ! ^forester_complete) {
     mes("A supernatural force prevents you from leaving.");
     return;
 }
@@ -155,9 +155,7 @@ p_delay(1);
 mes("You gave the Forester the wrong pheasant, so he did not reward you.");
 
 [proc,macro_freaky_forester_cleanup]
-%macro_forester_task = 0;
-%macro_forester_state = ^forester_none;
-%macro_transmit = 0;
+%macro_transmit = ^forester_no_task;
 inv_del(inv, raw_macro_pheasant_good, ^max_32bit_int);
 inv_del(bank, raw_macro_pheasant_good, ^max_32bit_int);
 inv_del(inv, raw_macro_pheasant_bad, ^max_32bit_int);

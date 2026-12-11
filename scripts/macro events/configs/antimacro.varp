@@ -15,9 +15,3 @@ type=npc_uid
 type=coord
 scope=perm
 
-[macro_forester_task]
-scope=perm
-
-[macro_forester_state]
-scope=perm
-protect=no
